@@ -2,6 +2,12 @@
 
 Static GitHub Pages website served from the repository root. No production build step.
 
+Production address: **https://ramot-getaway.com/**. Cloudflare manages DNS;
+GitHub Pages serves the website. Keep `CNAME`, canonical/social/JSON-LD URLs,
+`robots.txt` and `sitemap.xml` aligned with this address. The previous
+`ramot-getaway.cohen.network` address redirects permanently to the new domain.
+The contact mailbox remains `ramot-getaway@cohen.network` until separate email-domain setup is completed.
+
 ## Tests
 
 Requires Node.js 20.19+ (or a supported newer Node version).
