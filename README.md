@@ -1,12 +1,38 @@
 # Ramot Getaway
 
-Static GitHub Pages website served from the repository root. No production build step.
+Static website hosted on Cloudflare Pages (project `ramot-getaway`). No production build step.
 
-Production address: **https://ramot-getaway.com/**. Cloudflare manages DNS;
-GitHub Pages serves the website. Keep `CNAME`, canonical/social/JSON-LD URLs,
-`robots.txt` and `sitemap.xml` aligned with this address. The previous
-`ramot-getaway.cohen.network` address redirects permanently to the new domain.
+Production address: **https://ramot-getaway.com/** (also https://ramot-getaway.pages.dev).
+Keep canonical/social/JSON-LD URLs, `robots.txt` and `sitemap.xml` aligned with
+this address. The previous `ramot-getaway.cohen.network` address redirects
+permanently to the new domain.
 The contact mailbox remains `ramot-getaway@cohen.network` until separate email-domain setup is completed.
+
+## Automatic publishing
+
+Every push to `main` runs `.github/workflows/deploy.yml`: it runs the tests, copies the
+public files into `dist/` and publishes them to the Cloudflare Pages project
+`ramot-getaway` with Wrangler. Other branches do not publish. The workflow can also be
+started manually from GitHub Actions, selecting `main`.
+
+View deployment logs: https://github.com/avremy/ramot-getaway-site/actions
+
+GitHub Actions uses the repository secrets `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` (account `8ea991d0fcbd043778f4b9ccc78d8465`, not a secret).
+Their values are never committed. **If you add a new public file or folder, add it to
+the "Prepare public website files" step too**, or it won't be published.
+
+Manual fallback, from the repository root, with both variables set in the environment:
+
+```sh
+mkdir -p dist
+cp index.html styles.css script.js robots.txt sitemap.xml site.webmanifest \
+   favicon.svg apple-touch-icon.png icon-192.png icon-512.png dist/
+cp -R images dist/images
+npx --yes wrangler@4 pages deploy dist --project-name ramot-getaway --branch main
+```
+
+Upload only `dist/`, never the repository root, `.git`, README or `node_modules`.
 
 ## Tests
 
